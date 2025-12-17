@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Iries ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(138, 149, 255, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #8a95ff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: #8a95ff;
+            color: white;
+        }
+
+        .nav-link.active {
+            background: #8a95ff;
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            padding: 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section {
+            display: none;
+            min-height: 80vh;
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home Section */
+        .home-hero {
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .home-title {
+            color: #5c6bc0;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .home-subtitle {
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .message-box {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: #f8faff;
+            border-radius: 15px;
+            border-left: 5px solid #8a95ff;
+        }
+
+        /* Games Section */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .game-card {
+            background: #f8faff;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(138, 149, 255, 0.2);
+            border-color: #8a95ff;
+        }
+
+        .game-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Tetris Game */
+        .tetris-container {
+            display: none;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .game-area {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .game-board {
+            background: #1a1a2e;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .tetris-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 30px);
+            grid-template-rows: repeat(20, 30px);
+            gap: 1px;
+            padding: 5px;
+        }
+
+        .tetris-cell {
+            width: 30px;
+            height: 30px;
+            background: #16213e;
+        }
+
+        .tetris-cell.I { background: #00f5d4; border: 1px solid #00ccb3; }
+        .tetris-cell.J { background: #ff6b6b; border: 1px solid #ff5252; }
+        .tetris-cell.L { background: #4ecdc4; border: 1px solid #3db4ac; }
+        .tetris-cell.O { background: #ffd166; border: 1px solid #ffc145; }
+        .tetris-cell.S { background: #06d6a0; border: 1px solid #05c48f; }
+        .tetris-cell.T { background: #118ab2; border: 1px solid #0f7a9d; }
+        .tetris-cell.Z { background: #ef476f; border: 1px solid #e8365e; }
+
+        .game-info {
+            background: #f8faff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            min-width: 200px;
+        }
+
+        /* RPS Game */
+        .rps-container {
+            display: none;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .rps-game-area {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 2rem 0;
+            gap: 2rem;
+        }
+
+        .player-area {
+            text-align: center;
+            padding: 1rem;
+            background: #f8faff;
+            border-radius: 15px;
+            min-width: 200px;
+        }
+
+        .player-choice {
+            font-size: 4rem;
+            margin: 1rem 0;
+            min-height: 80px;
+        }
+
+        .controls {
+            margin: 1rem 0;
+        }
+
+        .key {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: #8a95ff;
+            color: white;
+            border-radius: 5px;
+            margin: 0.2rem;
+            font-weight: bold;
+        }
+
+        /* Memory Game */
+        .memory-container {
+            display: none;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 100px);
+            gap: 10px;
+            justify-content: center;
+            margin: 2rem auto;
+        }
+
+        .memory-card {
+            width: 100px;
+            height: 100px;
+            background: #8a95ff;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+            position: relative;
+        }
+
+        .memory-card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .memory-card-front, .memory-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .memory-card-front {
+            background: #8a95ff;
+            color: white;
+        }
+
+        .memory-card-back {
+            background: white;
+            color: #333;
+            transform: rotateY(180deg);
+            border: 2px solid #8a95ff;
+        }
+
+        /* Quiz Game */
+        .quiz-container {
+            display: none;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .quiz-question {
+            background: #f8faff;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 1rem 0;
+            text-align: left;
+        }
+
+        .quiz-option {
+            display: block;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-option:hover {
+            border-color: #8a95ff;
+            background: #f8faff;
+        }
+
+        .quiz-option.selected {
+            border-color: #8a95ff;
+            background: #8a95ff;
+            color: white;
+        }
+
+        /* Memories Section */
+        .memories-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .upload-section {
+            background: #f8faff;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .photo-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 1;
+            background: #f0f0f0;
+            border: 2px dashed #ccc;
+        }
+
+        .photo-preview {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .photo-item.has-image .photo-preview {
+            display: block;
+        }
+
+        .photo-item.has-image {
+            border: 2px solid #8a95ff;
+        }
+
+        .photo-placeholder {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #999;
+            font-size: 3rem;
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-item:hover .photo-caption {
+            transform: translateY(0);
+        }
+
+        .edit-caption {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            display: none;
+        }
+
+        .photo-item:hover .edit-caption {
+            display: block;
+        }
+
+        /* History Section */
+        .history-editor {
+            background: #f8faff;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .timeline {
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 2rem;
+            position: relative;
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .timeline-item.editing {
+            border-color: #8a95ff;
+        }
+
+        .timeline-date {
+            min-width: 100px;
+            padding: 0.5rem;
+            background: #8a95ff;
+            color: white;
+            border-radius: 20px;
+            text-align: center;
+            margin-right: 2rem;
+            align-self: flex-start;
+        }
+
+        .timeline-content {
+            flex: 1;
+        }
+
+        .timeline-content textarea {
+            width: 100%;
+            padding: 0.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .timeline-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 90px;
+            top: 0;
+            bottom: -2rem;
+            width: 2px;
+            background: #8a95ff;
+        }
+
+        .timeline-item:last-child::before {
+            display: none;
+        }
+
+        /* Common Elements */
+        .section-title {
+            color: #5c6bc0;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn {
+            background: linear-gradient(to right, #8a95ff, #6a8cff);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(138, 149, 255, 0.4);
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        .btn-success {
+            background: linear-gradient(to right, #4CAF50, #45a049);
+        }
+
+        .btn-danger {
+            background: linear-gradient(to right, #ff6b6b, #ff5252);
+        }
+
+        .btn-back {
+            background: #666;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .modal img {
+            max-width: 100%;
+            max-height: 70vh;
+            border-radius: 10px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: #333;
+            font-size: 2rem;
+            cursor: pointer;
+            background: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Game Instructions */
+        .instructions {
+            background: #f0f7ff;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            text-align: left;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .game-area, .rps-game-area {
+                flex-direction: column;
+            }
+            
+            .memory-grid {
+                grid-template-columns: repeat(4, 70px);
+            }
+            
+            .memory-card {
+                width: 70px;
+                height: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" data-section="home">💌 For Iries</a>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active" data-section="home">Home</a></li>
+                <li><a href="#" class="nav-link" data-section="games">Games</a></li>
+                <li><a href="#" class="nav-link" data-section="memories">Memories</a></li>
+                <li><a href="#" class="nav-link" data-section="history">History</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="home-hero">
+                <h1 class="home-title">Hello Iries ✨</h1>
+                <p class="home-subtitle">Welcome to a special space made just for you</p>
+                
+                <div class="message-box">
+                    <p style="margin-bottom: 1rem;">There's something I wanted to tell you...</p>
+                    <button class="btn" id="showMessageBtn">Read My Message</button>
+                    
+                    <div id="secretMessage" style="display: none; margin-top: 2rem;">
+                        <p>Dear Iries,</p>
+                        <p>I've created this little space because you mean a lot to me. Every moment we've shared, every laugh, every conversation - they all matter.</p>
+                        <p>I like you. More than I probably show. And I wanted to tell you in a way that's as special as you are.</p>
+                        <p>No pressure, no rush. Just genuine feelings.</p>
+                        <p style="text-align: right; margin-top: 1rem;">- Rian</p>
+                        <button class="btn btn-success" id="dateQuestion">Wanna go out sometime?</button>
+                    </div>
+                    
+                    <div id="dateResponse" style="display: none; margin-top: 1rem; padding: 1rem; background: #f0fff0; border-radius: 10px;">
+                        <p>💫 Your answer has been noted! I'll be waiting to hear from you.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Games Section -->
+        <section id="games" class="section">
+            <h2 class="section-title">🎮 Fun Games</h2>
+            <p>Some mini-games for us to play!</p>
+            
+            <div class="games-grid">
+                <div class="game-card" data-game="tetris">
+                    <div class="game-icon">🧩</div>
+                    <h3>Tetris Challenge</h3>
+                    <p>Classic block stacking game</p>
+                </div>
+                
+                <div class="game-card" data-game="rps">
+                    <div class="game-icon">✊✋✌️</div>
+                    <h3>Jack En Poy (2 Players)</h3>
+                    <p>Rock, Paper, Scissors with arrow keys</p>
+                </div>
+                
+                <div class="game-card" data-game="memory">
+                    <div class="game-icon">🧠</div>
+                    <h3>Memory Match</h3>
+                    <p>Test your memory skills</p>
+                </div>
+                
+                <div class="game-card" data-game="quiz">
+                    <div class="game-icon">❓</div>
+                    <h3>Our Quiz</h3>
+                    <p>How well do you know me?</p>
+                </div>
+            </div>
+            
+            <!-- Tetris Game -->
+            <div id="tetrisGame" class="tetris-container">
+                <h3>Tetris Challenge</h3>
+                <div class="instructions">
+                    <p><strong>Controls:</strong> ← → Arrow keys to move, ↑ to rotate, ↓ to speed drop, Space to hard drop</p>
+                    <p><strong>How to play:</strong> Arrange falling blocks to complete horizontal lines</p>
+                </div>
+                <div class="game-area">
+                    <div class="game-board">
+                        <div class="tetris-grid" id="tetrisBoard"></div>
+                    </div>
+                    <div class="game-info">
+                        <h4>Game Info</h4>
+                        <p>Score: <span id="score">0</span></p>
+                        <p>Level: <span id="level">1</span></p>
+                        <p>Lines: <span id="lines">0</span></p>
+                        <p>Next Piece:</p>
+                        <div id="nextPiece" style="margin: 1rem 0;"></div>
+                        <button class="btn" id="startTetris">Start Game</button>
+                        <button class="btn" id="pauseTetris">Pause</button>
+                        <button class="btn btn-back" id="backFromTetris">Back to Games</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Rock Paper Scissors Game -->
+            <div id="rpsGame" class="rps-container">
+                <h3>Jack En Poy - 2 Players</h3>
+                <div class="instructions">
+                    <p><strong>Player 1 (Left):</strong> A S D keys (Rock=⏺️, Paper=📄, Scissors=✂️)</p>
+                    <p><strong>Player 2 (Right):</strong> ← ↑ → Arrow keys</p>
+                    <p>First to 5 points wins!</p>
+                </div>
+                <div class="rps-game-area">
+                    <div class="player-area">
+                        <h4>Player 1</h4>
+                        <div class="player-choice" id="p1Choice">⏺️</div>
+                        <p>Score: <span id="p1Score">0</span></p>
+                        <div class="controls">
+                            <div class="key">A</div>
+                            <div class="key">S</div>
+                            <div class="key">D</div>
+                        </div>
+                    </div>
+                    
+                    <div class="player-area">
+                        <h4>VS</h4>
+                        <div id="rpsResult" style="font-size: 2rem; margin: 1rem 0;">🎮</div>
+                        <button class="btn" id="startRPS">Start Game</button>
+                        <button class="btn btn-back" id="backFromRPS">Back to Games</button>
+                    </div>
+                    
+                    <div class="player-area">
+                        <h4>Player 2</h4>
+                        <div class="player-choice" id="p2Choice">⏺️</div>
+                        <p>Score: <span id="p2Score">0</span></p>
+                        <div class="controls">
+                            <div class="key">←</div>
+                            <div class="key">↑</div>
+                            <div class="key">→</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Memory Game -->
+            <div id="memoryGame" class="memory-container">
+                <h3>Memory Match Game</h3>
+                <div class="instructions">
+                    <p>Match pairs of cards! Click on two cards to reveal them. If they match, they stay face-up.</p>
+                    <p>Try to find all pairs in the shortest time!</p>
+                    <button class="btn" id="setupMemory">Setup Game First</button>
+                </div>
+                <div id="memorySetup" style="display: none;">
+                    <h4>Choose Memory Theme:</h4>
+                    <div style="margin: 1rem 0;">
+                        <button class="btn" onclick="setupMemoryGame('emoji')">Emoji Pairs</button>
+                        <button class="btn" onclick="setupMemoryGame('numbers')">Number Pairs</button>
+                        <button class="btn" onclick="setupMemoryGame('symbols')">Symbol Pairs</button>
+                    </div>
+                </div>
+                <div id="memoryBoard" class="memory-grid"></div>
+                <div id="memoryStats" style="display: none;">
+                    <p>Time: <span id="memoryTime">0</span>s | Moves: <span id="memoryMoves">0</span></p>
+                    <button class="btn" id="restartMemory">Restart</button>
+                    <button class="btn btn-back" id="backFromMemory">Back to Games</button>
+                </div>
+            </div>
+            
+            <!-- Quiz Game -->
+            <div id="quizGame" class="quiz-container">
+                <h3>How Well Do You Know Rian?</h3>
+                <div class="instructions">
+                    <p>Select the correct answers about Rian. You can edit the questions before starting!</p>
+                    <button class="btn" id="setupQuiz">Setup Quiz First</button>
+                </div>
+                <div id="quizSetup" style="display: none;">
+                    <h4>Edit Quiz Questions:</h4>
+                    <div id="quizEditor"></div>
+                    <button class="btn btn-success" onclick="startQuiz()">Start Quiz</button>
+                </div>
+                <div id="quizPlay" style="display: none;">
+                    <div id="quizQuestions"></div>
+                    <button class="btn btn-success" onclick="submitQuiz()">Submit Answers</button>
+                    <button class="btn btn-back" id="backFromQuiz">Back to Games</button>
+                </div>
+                <div id="quizResults" style="display: none;">
+                    <h4>Quiz Results</h4>
+                    <p>Score: <span id="quizScore">0</span>/<span id="totalQuestions">0</span></p>
+                    <div id="quizFeedback"></div>
+                    <button class="btn" onclick="resetQuiz()">Try Again</button>
+                    <button class="btn btn-back" onclick="backToQuizSetup()">Edit Questions</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Memories Section -->
+        <section id="memories" class="section">
+            <h2 class="section-title">📸 Our Memories <button class="btn btn-small" onclick="addMemorySlot()">+ Add New</button></h2>
+            <p>Upload and manage our special moments</p>
+            
+            <div class="upload-section">
+                <h4>Upload New Memory</h4>
+                <input type="file" id="photoUpload" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+                <button class="btn" onclick="document.getElementById('photoUpload').click()">Choose Photo</button>
+                <div id="uploadPreview" style="margin-top: 1rem;"></div>
+                <div id="captionInput" style="display: none; margin-top: 1rem;">
+                    <input type="text" id="photoCaption" placeholder="Enter caption for this memory..." style="width: 100%; padding: 0.5rem; border: 2px solid #8a95ff; border-radius: 5px;">
+                    <button class="btn btn-success" onclick="saveMemory()" style="margin-top: 0.5rem;">Save Memory</button>
+                </div>
+            </div>
+            
+            <div class="memories-container">
+                <div class="photo-gallery" id="photoGallery">
+                    <!-- Memory slots will be added here dynamically -->
+                    <div class="photo-item" data-id="1">
+                        <div class="photo-placeholder">📷</div>
+                        <img class="photo-preview" src="" alt="">
+                        <div class="photo-caption">Click to add memory</div>
+                        <button class="edit-caption" onclick="editCaption(1)">✏️</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section id="history" class="section">
+            <h2 class="section-title">📅 Our Timeline <button class="btn btn-small" onclick="addTimelineItem()">+ Add Event</button></h2>
+            <p>Our story, editable and growing</p>
+            
+            <div class="history-editor">
+                <h4>Edit Timeline</h4>
+                <p>Click on any event to edit it. Add new events to document our journey.</p>
+            </div>
+            
+            <div class="timeline" id="timeline">
+                <div class="timeline-item" data-id="1">
+                    <div class="timeline-date">First Meet</div>
+                    <div class="timeline-content">
+                        <h4>The day we first talked</h4>
+                        <p>Remember when we first properly conversed? That was the start of something special for me.</p>
+                        <div class="timeline-actions">
+                            <button class="btn btn-small" onclick="editTimelineItem(1)">Edit</button>
+                            <button class="btn btn-small btn-danger" onclick="deleteTimelineItem(1)">Delete</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item" data-id="2">
+                    <div class="timeline-date">Inside Jokes</div>
+                    <div class="timeline-content">
+                        <h4>Our shared laughter</h4>
+                        <p>All those moments we laughed together until our stomachs hurt. Those are my favorite memories.</p>
+                        <div class="timeline-actions">
+                            <button class="btn btn-small" onclick="editTimelineItem(2)">Edit</button>
+                            <button class="btn btn-small btn-danger" onclick="deleteTimelineItem(2)">Delete</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-item" data-id="3">
+                    <div class="timeline-date">Today</div>
+                    <div class="timeline-content">
+                        <h4>This moment right now</h4>
+                        <p>You're reading this, and I'm hoping this becomes another special memory in our story.</p>
+                        <div class="timeline-actions">
+                            <button class="btn btn-small" onclick="editTimelineItem(3)">Edit</button>
+                            <button class="btn btn-small btn-danger" onclick="deleteTimelineItem(3)">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Memory Modal -->
+    <div class="modal" id="memoryModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeMemoryModal()">&times;</span>
+            <h3>Edit Memory</h3>
+            <img id="modalMemoryImage" src="" alt="" style="max-width: 300px; margin: 1rem 0;">
+            <div>
+                <label>Caption:</label>
+                <input type="text" id="modalCaption" style="width: 100%; padding: 0.5rem; margin: 0.5rem 0;">
+            </div>
+            <button class="btn btn-success" onclick="updateMemory()">Update</button>
+            <button class="btn btn-danger" onclick="deleteMemory()">Delete</button>
+        </div>
+    </div>
+
+    <!-- Timeline Modal -->
+    <div class="modal" id="timelineModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeTimelineModal()">&times;</span>
+            <h3>Edit Timeline Event</h3>
+            <div style="margin: 1rem 0;">
+                <label>Date:</label>
+                <input type="text" id="modalDate" placeholder="e.g., First Meet" style="width: 100%; padding: 0.5rem; margin: 0.5rem 0;">
+            </div>
+            <div style="margin: 1rem 0;">
+                <label>Title:</label>
+                <input type="text" id="modalTitle" placeholder="Event title" style="width: 100%; padding: 0.5rem; margin: 0.5rem 0;">
+            </div>
+            <div style="margin: 1rem 0;">
+                <label>Description:</label>
+                <textarea id="modalDescription" placeholder="Event description..." style="width: 100%; padding: 0.5rem; margin: 0.5rem 0; min-height: 100px;"></textarea>
+            </div>
+            <button class="btn btn-success" onclick="saveTimelineEdit()">Save Changes</button>
+        </div>
+    </div>
+
+    <script>
+        // ==================== WEBSITE CORE ====================
+        let currentEditingMemoryId = null;
+        let currentEditingTimelineId = null;
+        let memories = {};
+        let timelineItems = {};
+        let memoryGameCards = [];
+        let memoryGameState = { flipped: [], matched: [], timer: null, time: 0, moves: 0 };
+        let tetrisGame = null;
+        let rpsGameActive = false;
+        let quizQuestions = [];
+
+        // Navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const sectionId = this.dataset.section;
+                
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                document.getElementById(sectionId).classList.add('active');
+                hideAllGames();
+            });
+        });
+
+        // Home Section
+        document.getElementById('showMessageBtn').addEventListener('click', function() {
+            document.getElementById('secretMessage').style.display = 'block';
+            this.style.display = 'none';
+        });
+
+        document.getElementById('dateQuestion').addEventListener('click', function() {
+            document.getElementById('dateResponse').style.display = 'block';
+            this.style.display = 'none';
+            createHeartsAnimation();
+        });
+
+        // ==================== GAMES SECTION ====================
+        function hideAllGames() {
+            document.getElementById('tetrisGame').style.display = 'none';
+            document.getElementById('rpsGame').style.display = 'none';
+            document.getElementById('memoryGame').style.display = 'none';
+            document.getElementById('quizGame').style.display = 'none';
+            if (tetrisGame) clearInterval(tetrisGame.interval);
+        }
+
+        document.querySelectorAll('.game-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const game = this.dataset.game;
+                hideAllGames();
+                
+                if (game === 'tetris') {
+                    document.getElementById('tetrisGame').style.display = 'block';
+                    initTetris();
+                } else if (game === 'rps') {
+                    document.getElementById('rpsGame').style.display = 'block';
+                    initRPS();
+                } else if (game === 'memory') {
+                    document.getElementById('memoryGame').style.display = 'block';
+                } else if (game === 'quiz') {
+                    document.getElementById('quizGame').style.display = 'block';
+                    initQuizSetup();
+                }
+            });
+        });
+
+        // Back buttons
+        document.getElementById('backFromTetris').addEventListener('click', hideAllGames);
+        document.getElementById('backFromRPS').addEventListener('click', hideAllGames);
+        document.getElementById('backFromMemory').addEventListener('click', hideAllGames);
+        document.getElementById('backFromQuiz').addEventListener('click', hideAllGames);
+
+        // ==================== TETRIS GAME ====================
+        const TETROMINOS = {
+            I: [[1,1,1,1]],
+            J: [[1,0,0],[1,1,1]],
+            L: [[0,0,1],[1,1,1]],
+            O: [[1,1],[1,1]],
+            S: [[0,1,1],[1,1,0]],
+            T: [[0,1,0],[1,1,1]],
+            Z: [[1,1,0],[0,1,1]]
+        };
+
+        const COLORS = ['I', 'J', 'L', 'O', 'S', 'T', 'Z'];
+
+        class Tetris {
+            constructor() {
+                this.board = Array(20).fill().map(() => Array(10).fill(0));
+                this.score = 0;
+                this.level = 1;
+                this.lines = 0;
+                this.currentPiece = null;
+                this.nextPiece = null;
+                this.gameOver = false;
+                this.paused = false;
+                this.interval = null;
+                this.init();
+            }
+
+            init() {
+                this.createBoard();
+                this.generateNewPiece();
+                this.generateNextPiece();
+                this.draw();
+                this.startGameLoop();
+            }
+
+            createBoard() {
+                const board = document.getElementById('tetrisBoard');
+                board.innerHTML = '';
+                for (let y = 0; y < 20; y++) {
+                    for (let x = 0; x < 10; x++) {
+                        const cell = document.createElement('div');
+                        cell.className = 'tetris-cell';
+                        cell.id = `cell-${y}-${x}`;
+                        board.appendChild(cell);
+                    }
+                }
+            }
+
+            generateNewPiece() {
+                if (!this.nextPiece) {
+                    const type = COLORS[Math.floor(Math.random() * COLORS.length)];
+                    this.currentPiece = {
+                        type,
+                        shape: TETROMINOS[type],
+                        x: 3,
+                        y: 0
+                    };
+                } else {
+                    this.currentPiece = this.nextPiece;
+                    this.currentPiece.x = 3;
+                    this.currentPiece.y = 0;
+                }
+                this.generateNextPiece();
+            }
+
+            generateNextPiece() {
+                const type = COLORS[Math.floor(Math.random() * COLORS.length)];
+                this.nextPiece = {
+                    type,
+                    shape: TETROMINOS[type],
+                    x: 0,
+                    y: 0
+                };
+                this.drawNextPiece();
+            }
+
+            draw() {
+                // Clear board
+                document.querySelectorAll('.tetris-cell').forEach(cell => {
+                    cell.className = 'tetris-cell';
+                });
+
+                // Draw placed pieces
+                for (let y = 0; y < 20; y++) {
+                    for (let x = 0; x < 10; x++) {
+                        if (this.board[y][x]) {
+                            const cell = document.getElementById(`cell-${y}-${x}`);
+                            cell.className = `tetris-cell ${this.board[y][x]}`;
+                        }
+                    }
+                }
+
+                // Draw current piece
+                if (this.currentPiece) {
+                    for (let y = 0; y < this.currentPiece.shape.length; y++) {
+                        for (let x = 0; x < this.currentPiece.shape[y].length; x++) {
+                            if (this.currentPiece.shape[y][x]) {
+                                const boardY = this.currentPiece.y + y;
+                                const boardX = this.currentPiece.x + x;
+                                if (boardY >= 0) {
+                                    const cell = document.getElementById(`cell-${boardY}-${boardX}`);
+                                    if (cell) cell.className = `tetris-cell ${this.currentPiece.type}`;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Update score display
+                document.getElementById('score').textContent = this.score;
+                document.getElementById('level').textContent = this.level;
+                document.getElementById('lines').textContent = this.lines;
+            }
+
+            drawNextPiece() {
+                const container = document.getElementById('nextPiece');
+                container.innerHTML = '';
+                const div = document.createElement('div');
+                div.style.display = 'grid';
+                div.style.gridTemplateColumns = `repeat(${this.nextPiece.shape[0].length}, 20px)`;
+                div.style.gap = '1px';
+                div.style.justifyContent = 'center';
+                
+                for (let y = 0; y < this.nextPiece.shape.length; y++) {
+                    for (let x = 0; x < this.nextPiece.shape[y].length; x++) {
+                        const cell = document.createElement('div');
+                        cell.style.width = '20px';
+                        cell.style.height = '20px';
+                        cell.style.background = this.nextPiece.shape[y][x] ? 
+                            getComputedStyle(document.documentElement).getPropertyValue('--color-' + this.nextPiece.type) || '#8a95ff' : 
+                            'transparent';
+                        cell.style.border = this.nextPiece.shape[y][x] ? '1px solid rgba(255,255,255,0.3)' : 'none';
+                        div.appendChild(cell);
+                    }
+                }
+                container.appendChild(div);
+            }
+
+            movePiece(dx, dy) {
+                if (this.gameOver || this.paused) return;
+                
+                this.currentPiece.x += dx;
+                this.currentPiece.y += dy;
+                
+                if (this.collision()) {
+                    this.currentPiece.x -= dx;
+                    this.currentPiece.y -= dy;
+                    
+                    if (dy > 0) { // Hit bottom
+                        this.lockPiece();
+                        this.clearLines();
+                        this.generateNewPiece();
+                        if (this.collision()) {
+                            this.gameOver = true;
+                            alert('Game Over! Final Score: ' + this.score);
+                            this.stopGame();
+                        }
+                    }
+                    return false;
+                }
+                
+                this.draw();
+                return true;
+            }
+
+            rotatePiece() {
+                if (this.gameOver || this.paused) return;
+                
+                const originalShape = this.currentPiece.shape;
+                const rows = originalShape.length;
+                const cols = originalShape[0].length;
+                const rotated = Array(cols).fill().map(() => Array(rows).fill(0));
+                
+                for (let y = 0; y < rows; y++) {
+                    for (let x = 0; x < cols; x++) {
+                        rotated[x][rows - 1 - y] = originalShape[y][x];
+                    }
+                }
+                
+                const originalShapeBackup = this.currentPiece.shape;
+                this.currentPiece.shape = rotated;
+                
+                if (this.collision()) {
+                    this.currentPiece.shape = originalShapeBackup;
+                }
+                
+                this.draw();
+            }
+
+            collision() {
+                for (let y = 0; y < this.currentPiece.shape.length; y++) {
+                    for (let x = 0; x < this.currentPiece.shape[y].length; x++) {
+                        if (this.currentPiece.shape[y][x]) {
+                            const boardY = this.currentPiece.y + y;
+                            const boardX = this.currentPiece.x + x;
+                            
+                            if (boardX < 0 || boardX >= 10 || boardY >= 20) {
+                                return true;
+                            }
+                            
+                            if (boardY >= 0 && this.board[boardY][boardX]) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+                return false;
+            }
+
+            lockPiece() {
+                for (let y = 0; y < this.currentPiece.shape.length; y++) {
+                    for (let x = 0; x < this.currentPiece.shape[y].length; x++) {
+                        if (this.currentPiece.shape[y][x]) {
+                            const boardY = this.currentPiece.y + y;
+                            const boardX = this.currentPiece.x + x;
+                            
+                            if (boardY >= 0) {
+                                this.board[boardY][boardX] = this.currentPiece.type;
+                            }
+                        }
+                    }
+                }
+            }
+
+            clearLines() {
+                let linesCleared = 0;
+                
+                for (let y = 19; y >= 0; y--) {
+                    if (this.board[y].every(cell => cell !== 0)) {
+                        this.board.splice(y, 1);
+                        this.board.unshift(Array(10).fill(0));
+                        linesCleared++;
+                        y++; // Check same row again after shifting
+                    }
+                }
+                
+                if (linesCleared > 0) {
+                    this.lines += linesCleared;
+                    this.score += [100, 300, 500, 800][linesCleared - 1] * this.level;
+                    this.level = Math.floor(this.lines / 10) + 1;
+                }
+            }
+
+            startGameLoop() {
+                const speed = Math.max(100, 1000 - (this.level - 1) * 100);
+                if (this.interval) clearInterval(this.interval);
+                this.interval = setInterval(() => {
+                    if (!this.paused && !this.gameOver) {
+                        this.movePiece(0, 1);
+                    }
+                }, speed);
+            }
+
+            stopGame() {
+                clearInterval(this.interval);
+            }
+
+            pause() {
+                this.paused = !this.paused;
+                document.getElementById('pauseTetris').textContent = this.paused ? 'Resume' : 'Pause';
+            }
+        }
+
+        function initTetris() {
+            if (tetrisGame) {
+                tetrisGame.stopGame();
+            }
+            tetrisGame = new Tetris();
+            
+            document.getElementById('startTetris').onclick = () => {
+                if (tetrisGame.gameOver) {
+                    tetrisGame = new Tetris();
+                }
+            };
+            
+            document.getElementById('pauseTetris').onclick = () => {
+                if (tetrisGame) tetrisGame.pause();
+            };
+            
+            // Keyboard controls
+            document.addEventListener('keydown', (e) => {
+                if (!tetrisGame || tetrisGame.paused || tetrisGame.gameOver) return;
+                
+                switch(e.key) {
+                    case 'ArrowLeft': tetrisGame.movePiece(-1, 0); break;
+                    case 'ArrowRight': tetrisGame.movePiece(1, 0); break;
+                    case 'ArrowDown': tetrisGame.movePiece(0, 1); break;
+                    case 'ArrowUp': tetrisGame.rotatePiece(); break;
+                    case ' ': // Space for hard drop
+                        while(tetrisGame.movePiece(0, 1)) {}
+                        break;
+                }
+            });
+        }
+
+        // ==================== ROCK PAPER SCISSORS GAME ====================
+        function initRPS() {
+            let p1Score = 0;
+            let p2Score = 0;
+            let gameActive = false;
+            let p1Choice = null;
+            let p2Choice = null;
+            
+            const choices = ['rock', 'paper', 'scissors'];
+            const emojis = { rock: '⏺️', paper: '📄', scissors: '✂️' };
+            
+            document.getElementById('startRPS').onclick = () => {
+                gameActive = true;
+                p1Score = 0;
+                p2Score = 0;
+                p1Choice = null;
+                p2Choice = null;
+                updateScores();
+                document.getElementById('rpsResult').textContent = '🎮 First to 5 wins!';
+            };
+            
+            function updateScores() {
+                document.getElementById('p1Score').textContent = p1Score;
+                document.getElementById('p2Score').textContent = p2Score;
+            }
+            
+            function determineWinner() {
+                if (p1Choice === p2Choice) {
+                    document.getElementById('rpsResult').textContent = '🤝 Tie!';
+                } else if (
+                    (p1Choice === 'rock' && p2Choice === 'scissors') ||
+                    (p1Choice === 'paper' && p2Choice === 'rock') ||
+                    (p1Choice === 'scissors' && p2Choice === 'paper')
+                ) {
+                    p1Score++;
+                    document.getElementById('rpsResult').textContent = '🎉 Player 1 wins!';
+                } else {
+                    p2Score++;
+                    document.getElementById('rpsResult').textContent = '🎉 Player 2 wins!';
+                }
+                
+                updateScores();
+                
+                if (p1Score >= 5) {
+                    document.getElementById('rpsResult').textContent = '🏆 Player 1 WINS THE GAME!';
+                    gameActive = false;
+                } else if (p2Score >= 5) {
+                    document.getElementById('rpsResult').textContent = '🏆 Player 2 WINS THE GAME!';
+                    gameActive = false;
+                }
+                
+                // Reset for next round
+                setTimeout(() => {
+                    p1Choice = null;
+                    p2Choice = null;
+                    document.getElementById('p1Choice').textContent = '⏺️';
+                    document.getElementById('p2Choice').textContent = '⏺️';
+                    if (gameActive) {
+                        document.getElementById('rpsResult').textContent = '🎮 Next round!';
+                    }
+                }, 2000);
+            }
+            
+            // Player 1 controls: A, S, D
+            document.addEventListener('keydown', (e) => {
+                if (!gameActive) return;
+                
+                if (e.key === 'a' || e.key === 'A') {
+                    p1Choice = 'rock';
+                    document.getElementById('p1Choice').textContent = emojis.rock;
+                } else if (e.key === 's' || e.key === 'S') {
+                    p1Choice = 'paper';
+                    document.getElementById('p1Choice').textContent = emojis.paper;
+                } else if (e.key === 'd' || e.key === 'D') {
+                    p1Choice = 'scissors';
+                    document.getElementById('p1Choice').textContent = emojis.scissors;
+                }
+                
+                // Player 2 controls: Arrow keys
+                if (e.key === 'ArrowLeft') {
+                    p2Choice = 'rock';
+                    document.getElementById('p2Choice').textContent = emojis.rock;
+                } else if (e.key === 'ArrowUp') {
+                    p2Choice = 'paper';
+                    document.getElementById('p2Choice').textContent = emojis.paper;
+                } else if (e.key === 'ArrowRight') {
+                    p2Choice = 'scissors';
+                    document.getElementById('p2Choice').textContent = emojis.scissors;
+                }
+                
+                if (p1Choice && p2Choice) {
+                    determineWinner();
+                }
+            });
+        }
+
+        // ==================== MEMORY GAME ====================
+        document.getElementById('setupMemory').onclick = () => {
+            document.getElementById('memorySetup').style.display = 'block';
+            document.getElementById('setupMemory').style.display = 'none';
+        };
+
+        function setupMemoryGame(type) {
+            let pairs = [];
+            
+            if (type === 'emoji') {
+                pairs = ['❤️', '⭐', '🎮', '📚', '🎵', '🍕', '🏀', '🎨'];
+            } else if (type === 'numbers') {
+                pairs = ['1', '2', '3', '4', '5', '6', '7', '8'];
+            } else if (type === 'symbols') {
+                pairs = ['♠', '♣', '♥', '♦', '⚡', '☀', '☁', '❄'];
+            }
+            
+            memoryGameCards = [...pairs, ...pairs];
+            memoryGameCards.sort(() => Math.random() - 0.5);
+            
+            const board = document.getElementById('memoryBoard');
+            board.innerHTML = '';
+            
+            memoryGameCards.forEach((card, index) => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'memory-card';
+                cardElement.dataset.index = index;
+                cardElement.dataset.value = card;
+                
+                const front = document.createElement('div');
+                front.className = 'memory-card-front';
+                front.textContent = '?';
+                
+                const back = document.createElement('div');
+                back.className = 'memory-card-back';
+                back.textContent = card;
+                
+                cardElement.appendChild(front);
+                cardElement.appendChild(back);
+                
+                cardElement.addEventListener('click', () => flipCard(cardElement));
+                board.appendChild(cardElement);
+            });
+            
+            document.getElementById('memorySetup').style.display = 'none';
+            document.getElementById('memoryStats').style.display = 'block';
+            
+            // Start timer
+            memoryGameState.time = 0;
+            memoryGameState.moves = 0;
+            memoryGameState.flipped = [];
+            memoryGameState.matched = [];
+            
+            clearInterval(memoryGameState.timer);
+            memoryGameState.timer = setInterval(() => {
+                memoryGameState.time++;
+                document.getElementById('memoryTime').textContent = memoryGameState.time;
+            }, 1000);
+            
+            updateMemoryStats();
+        }
+
+        function flipCard(card) {
+            if (memoryGameState.flipped.length >= 2 || 
+                memoryGameState.flipped.includes(card) || 
+                memoryGameState.matched.includes(card.dataset.index)) {
+                return;
+            }
+            
+            card.classList.add('flipped');
+            memoryGameState.flipped.push(card);
+            memoryGameState.moves++;
+            updateMemoryStats();
+            
+            if (memoryGameState.flipped.length === 2) {
+                const card1 = memoryGameState.flipped[0];
+                const card2 = memoryGameState.flipped[1];
+                
+                if (card1.dataset.value === card2.dataset.value) {
+                    memoryGameState.matched.push(card1.dataset.index, card2.dataset.index);
+                    memoryGameState.flipped = [];
+                    
+                    if (memoryGameState.matched.length === memoryGameCards.length) {
+                        clearInterval(memoryGameState.timer);
+                        setTimeout(() => {
+                            alert(`Congratulations! You won in ${memoryGameState.time} seconds with ${memoryGameState.moves} moves!`);
+                        }, 500);
+                    }
+                } else {
+                    setTimeout(() => {
+                        card1.classList.remove('flipped');
+                        card2.classList.remove('flipped');
+                        memoryGameState.flipped = [];
+                    }, 1000);
+                }
+            }
+        }
+
+        function updateMemoryStats() {
+            document.getElementById('memoryMoves').textContent = memoryGameState.moves;
+        }
+
+        document.getElementById('restartMemory').onclick = () => {
+            document.getElementById('memorySetup').style.display = 'block';
+            document.getElementById('memoryStats').style.display = 'none';
+            clearInterval(memoryGameState.timer);
+        };
+
+        // ==================== QUIZ GAME ====================
+        function initQuizSetup() {
+            quizQuestions = [
+                { question: "What's Rian's favorite color?", options: ["Blue", "Green", "Black", "All of the above"], answer: 3 },
+                { question: "What does Rian value most in people?", options: ["Honesty", "Humor", "Kindness", "All three"], answer: 3 },
+                { question: "What would Rian choose for a date?", options: ["Coffee chat", "Movie night", "Long walk", "All sound good"], answer: 3 }
+            ];
+            
+            document.getElementById('setupQuiz').onclick = () => {
+                document.getElementById('quizSetup').style.display = 'block';
+                document.getElementById('setupQuiz').style.display = 'none';
+                renderQuizEditor();
+            };
+        }
+
+        function renderQuizEditor() {
+            const editor = document.getElementById('quizEditor');
+            editor.innerHTML = '';
+            
+            quizQuestions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'quiz-question';
+                questionDiv.innerHTML = `
+                    <h4>Question ${index + 1}</h4>
+                    <input type="text" class="quiz-question-input" value="${q.question}" 
+                           onchange="updateQuizQuestion(${index}, 'question', this.value)" 
+                           style="width: 100%; padding: 0.5rem; margin: 0.5rem 0;">
+                    ${q.options.map((opt, optIndex) => `
+                        <div style="margin: 0.5rem 0;">
+                            <input type="text" value="${opt}" 
+                                   onchange="updateQuizQuestion(${index}, 'option', this.value, ${optIndex})"
+                                   style="width: 80%; padding: 0.5rem;">
+                            <label style="margin-left: 1rem;">
+                                <input type="radio" name="answer${index}" ${optIndex === q.answer ? 'checked' : ''} 
+                                       onchange="updateQuizQuestion(${index}, 'answer', ${optIndex})">
+                                Correct Answer
+                            </label>
+                        </div>
+                    `).join('')}
+                    <button class="btn btn-small btn-danger" onclick="removeQuizQuestion(${index})" style="margin-top: 0.5rem;">Remove Question</button>
+                `;
+                editor.appendChild(questionDiv);
+            });
+            
+            const addBtn = document.createElement('button');
+            addBtn.className = 'btn';
+            addBtn.textContent = '+ Add Question';
+            addBtn.onclick = addQuizQuestion;
+            editor.appendChild(addBtn);
+        }
+
+        function updateQuizQuestion(index, type, value, optIndex = null) {
+            if (type === 'question') {
+                quizQuestions[index].question = value;
+            } else if (type === 'option') {
+                quizQuestions[index].options[optIndex] = value;
+            } else if (type === 'answer') {
+                quizQuestions[index].answer = parseInt(value);
+            }
+        }
+
+        function addQuizQuestion() {
+            quizQuestions.push({
+                question: "New question?",
+                options: ["Option 1", "Option 2", "Option 3", "Option 4"],
+                answer: 0
+            });
+            renderQuizEditor();
+        }
+
+        function removeQuizQuestion(index) {
+            quizQuestions.splice(index, 1);
+            renderQuizEditor();
+        }
+
+        function startQuiz() {
+            document.getElementById('quizSetup').style.display = 'none';
+            document.getElementById('quizPlay').style.display = 'block';
+            
+            const container = document.getElementById('quizQuestions');
+            container.innerHTML = '';
+            
+            quizQuestions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'quiz-question';
+                questionDiv.innerHTML = `
+                    <h4>${index + 1}. ${q.question}</h4>
+                    ${q.options.map((opt, optIndex) => `
+                        <div class="quiz-option" onclick="selectAnswer(${index}, ${optIndex})" id="q${index}o${optIndex}">
+                            ${opt}
+                        </div>
+                    `).join('')}
+                `;
+                container.appendChild(questionDiv);
+            });
+        }
+
+        let selectedAnswers = {};
+        
+        function selectAnswer(qIndex, aIndex) {
+            // Remove selection from other options in this question
+            quizQuestions[qIndex].options.forEach((_, optIndex) => {
+                document.getElementById(`q${qIndex}o${optIndex}`).classList.remove('selected');
+            });
+            
+            // Add selection to clicked option
+            document.getElementById(`q${qIndex}o${aIndex}`).classList.add('selected');
+            selectedAnswers[qIndex] = aIndex;
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            let feedback = '<div style="text-align: left; margin-top: 1rem;">';
+            
+            quizQuestions.forEach((q, index) => {
+                const userAnswer = selectedAnswers[index];
+                const isCorrect = userAnswer === q.answer;
+                
+                if (isCorrect) score++;
+                
+                feedback += `
+                    <div style="margin: 0.5rem 0; padding: 0.5rem; background: ${isCorrect ? '#d4edda' : '#f8d7da'}; border-radius: 5px;">
+                        <strong>Q${index + 1}:</strong> ${q.question}<br>
+                        Your answer: ${userAnswer !== undefined ? q.options[userAnswer] : 'Not answered'}<br>
+                        ${isCorrect ? '✅ Correct!' : `❌ Correct answer: ${q.options[q.answer]}`}
+                    </div>
+                `;
+            });
+            
+            feedback += '</div>';
+            
+            document.getElementById('quizPlay').style.display = 'none';
+            document.getElementById('quizResults').style.display = 'block';
+            document.getElementById('quizScore').textContent = score;
+            document.getElementById('totalQuestions').textContent = quizQuestions.length;
+            document.getElementById('quizFeedback').innerHTML = feedback;
+        }
+
+        function resetQuiz() {
+            selectedAnswers = {};
+            document.getElementById('quizResults').style.display = 'none';
+            document.getElementById('quizPlay').style.display = 'block';
+            
+            // Clear selections
+            quizQuestions.forEach((_, qIndex) => {
+                quizQuestions[qIndex].options.forEach((_, aIndex) => {
+                    const elem = document.getElementById(`q${qIndex}o${aIndex}`);
+                    if (elem) elem.classList.remove('selected');
+                });
+            });
+        }
+
+        function backToQuizSetup() {
+            document.getElementById('quizResults').style.display = 'none';
+            document.getElementById('quizSetup').style.display = 'block';
+        }
+
+        // ==================== MEMORIES SECTION ====================
+        let nextMemoryId = 2;
+        let currentUpload = null;
+
+        function addMemorySlot() {
+            const gallery = document.getElementById('photoGallery');
+            const memoryDiv = document.createElement('div');
+            memoryDiv.className = 'photo-item';
+            memoryDiv.dataset.id = nextMemoryId;
+            memoryDiv.innerHTML = `
+                <div class="photo-placeholder">📷</div>
+                <img class="photo-preview" src="" alt="">
+                <div class="photo-caption">Click to add memory</div>
+                <button class="edit-caption" onclick="editCaption(${nextMemoryId})">✏️</button>
+            `;
+            
+            memoryDiv.querySelector('img').addEventListener('click', () => openMemoryModal(nextMemoryId));
+            memoryDiv.querySelector('.photo-placeholder').addEventListener('click', () => {
+                document.getElementById('photoUpload').click();
+                currentEditingMemoryId = nextMemoryId;
+            });
+            
+            gallery.appendChild(memoryDiv);
+            nextMemoryId++;
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                currentUpload = {
+                    dataUrl: e.target.result,
+                    memoryId: currentEditingMemoryId
+                };
+                
+                document.getElementById('uploadPreview').innerHTML = `
+                    <img src="${e.target.result}" style="max-width: 200px; border-radius: 10px; margin: 0.5rem 0;">
+                `;
+                document.getElementById('captionInput').style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveMemory() {
+            if (!currentUpload) return;
+            
+            const caption = document.getElementById('photoCaption').value || 'Our memory';
+            const memoryId = currentUpload.memoryId;
+            
+            memories[memoryId] = {
+                image: currentUpload.dataUrl,
+                caption: caption
+            };
+            
+            const memoryDiv = document.querySelector(`.photo-item[data-id="${memoryId}"]`);
+            if (memoryDiv) {
+                memoryDiv.classList.add('has-image');
+                memoryDiv.querySelector('.photo-preview').src = currentUpload.dataUrl;
+                memoryDiv.querySelector('.photo-caption').textContent = caption;
+            }
+            
+            // Reset upload
+            document.getElementById('uploadPreview').innerHTML = '';
+            document.getElementById('captionInput').style.display = 'none';
+            document.getElementById('photoCaption').value = '';
+            currentUpload = null;
+            
+            alert('Memory saved! 📸');
+        }
+
+        function editCaption(memoryId) {
+            if (memories[memoryId]) {
+                currentEditingMemoryId = memoryId;
+                document.getElementById('modalMemoryImage').src = memories[memoryId].image;
+                document.getElementById('modalCaption').value = memories[memoryId].caption;
+                document.getElementById('memoryModal').style.display = 'flex';
+            } else {
+                alert('Add an image first!');
+            }
+        }
+
+        function updateMemory() {
+            if (currentEditingMemoryId && memories[currentEditingMemoryId]) {
+                memories[currentEditingMemoryId].caption = document.getElementById('modalCaption').value;
+                
+                const memoryDiv = document.querySelector(`.photo-item[data-id="${currentEditingMemoryId}"]`);
+                if (memoryDiv) {
+                    memoryDiv.querySelector('.photo-caption').textContent = memories[currentEditingMemoryId].caption;
+                }
+                
+                closeMemoryModal();
+                alert('Memory updated! ✨');
+            }
+        }
+
+        function deleteMemory() {
+            if (currentEditingMemoryId && memories[currentEditingMemoryId]) {
+                if (confirm('Delete this memory?')) {
+                    const memoryDiv = document.querySelector(`.photo-item[data-id="${currentEditingMemoryId}"]`);
+                    if (memoryDiv) {
+                        memoryDiv.classList.remove('has-image');
+                        memoryDiv.querySelector('.photo-preview').src = '';
+                        memoryDiv.querySelector('.photo-caption').textContent = 'Click to add memory';
+                        delete memories[currentEditingMemoryId];
+                    }
+                    closeMemoryModal();
+                }
+            }
+        }
+
+        function closeMemoryModal() {
+            document.getElementById('memoryModal').style.display = 'none';
+            currentEditingMemoryId = null;
+        }
+
+        // ==================== HISTORY SECTION ====================
+        let nextTimelineId = 4;
+
+        function addTimelineItem() {
+            const timeline = document.getElementById('timeline');
+            const newItem = document.createElement('div');
+            newItem.className = 'timeline-item';
+            newItem.dataset.id = nextTimelineId;
+            newItem.innerHTML = `
+                <div class="timeline-date">New Event</div>
+                <div class="timeline-content">
+                    <h4>New Memory</h4>
+                    <p>Double click to edit this event</p>
+                    <div class="timeline-actions">
+                        <button class="btn btn-small" onclick="editTimelineItem(${nextTimelineId})">Edit</button>
+                        <button class="btn btn-small btn-danger" onclick="deleteTimelineItem(${nextTimelineId})">Delete</button>
+                    </div>
+                </div>
+            `;
+            
+            newItem.addEventListener('dblclick', () => editTimelineItem(nextTimelineId));
+            timeline.appendChild(newItem);
+            nextTimelineId++;
+        }
+
+        function editTimelineItem(id) {
+            currentEditingTimelineId = id;
+            const item = document.querySelector(`.timeline-item[data-id="${id}"]`);
+            
+            if (!item) return;
+            
+            const date = item.querySelector('.timeline-date').textContent;
+            const title = item.querySelector('h4').textContent;
+            const description = item.querySelector('p').textContent;
+            
+            document.getElementById('modalDate').value = date;
+            document.getElementById('modalTitle').value = title;
+            document.getElementById('modalDescription').value = description;
+            document.getElementById('timelineModal').style.display = 'flex';
+        }
+
+        function saveTimelineEdit() {
+            if (!currentEditingTimelineId) return;
+            
+            const date = document.getElementById('modalDate').value;
+            const title = document.getElementById('modalTitle').value;
+            const description = document.getElementById('modalDescription').value;
+            
+            const item = document.querySelector(`.timeline-item[data-id="${currentEditingTimelineId}"]`);
+            if (item) {
+                item.querySelector('.timeline-date').textContent = date;
+                item.querySelector('h4').textContent = title;
+                item.querySelector('p').textContent = description;
+            }
+            
+            closeTimelineModal();
+        }
+
+        function deleteTimelineItem(id) {
+            if (confirm('Delete this timeline event?')) {
+                const item = document.querySelector(`.timeline-item[data-id="${id}"]`);
+                if (item) {
+                    item.remove();
+                }
+            }
+        }
+
+        function closeTimelineModal() {
+            document.getElementById('timelineModal').style.display = 'none';
+            currentEditingTimelineId = null;
+        }
+
+        // ==================== UTILITY FUNCTIONS ====================
+        function createHeartsAnimation() {
+            for(let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '💖';
+                    heart.style.position = 'fixed';
+                    heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.top = '100vh';
+                    heart.style.opacity = '0.9';
+                    heart.style.zIndex = '9999';
+                    heart.style.pointerEvents = 'none';
+                    document.body.appendChild(heart);
+                    
+                    const animation = heart.animate([
+                        { top: '100vh', opacity: 0.9 },
+                        { top: '-10vh', opacity: 0 }
+                    ], {
+                        duration: Math.random() * 3000 + 2000,
+                        easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+                    });
+                    
+                    animation.onfinish = () => heart.remove();
+                }, i * 150);
+            }
+        }
+
+        // Initialize
+        initTetris();
+        initRPS();
+        initQuizSetup();
+
+        // Add CSS for tetris colors
+        const style = document.createElement('style');
+        style.textContent = `
+            :root {
+                --color-I: #00f5d4;
+                --color-J: #ff6b6b;
+                --color-L: #4ecdc4;
+                --color-O: #ffd166;
+                --color-S: #06d6a0;
+                --color-T: #118ab2;
+                --color-Z: #ef476f;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
